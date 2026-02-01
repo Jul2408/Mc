@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr" class="bg-black">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Une Histoire Sans Fin | Expérience Narrative</title>
+    <meta name="description"
+        content="Une expérience web immersive et narrative, racontant une histoire ouverte avec élégance et nostalgie.">
+    <meta property="og:title" content="Une Histoire Sans Fin">
+    <meta property="og:description" content="Certaines histoires méritent d'être vécues, pas seulement lues.">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-black': '#0a0a0a',
+                        'warm-gray': '#262626',
+                        'ivory': '#f5f5f7',
+                    },
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Playfair+Display:ital,wght@0,400;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-deep-black text-ivory selection:bg-ivory selection:text-deep-black overflow-x-hidden">
+
+    <!-- Immersive Elements -->
+    <div id="cursor"></div>
+    <div class="grain"></div>
+    <canvas id="bg-canvas"></canvas>
+    <div class="progress-container">
+        <div class="progress-bar"></div>
+    </div>
+
+    <!-- Music -->
+    <audio id="bg-music" loop>
+        <source src="mp3/Petit Biscuit - Sunset Lover Official Music Video.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Main Container -->
+    <main id="story-container">
+
+        <!-- SCÈNE 1 — L'OUVERTURE -->
+        <section id="scene-1" class="scene centered relative overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="assets/hero.png"
+                    class="w-full h-full object-cover opacity-30 transition-all duration-[3000ms] cinematic-zoom"
+                    id="hero-img">
+                <div class="light-sweep"></div>
+            </div>
+            <!-- Floating Glow -->
+            <div class="floating-glow" style="top: 20%; left: 30%;"></div>
+
+            <div class="max-w-4xl space-y-8 relative z-10">
+                <span class="sans-ui mb-4 block fade-in">Chapitre I</span>
+                <div class="text-reveal-container">
+                    <h1 class="serif-display text-reveal" data-delay="500">Ce n’était pas prévu.</h1>
+                    <p class="serif-display italic text-reveal" data-delay="2000">Vraiment pas.</p>
+                </div>
+                <p class="text-xl md:text-2xl font-serif opacity-60 fade-in" style="animation-delay: 4s;">
+                    Et c’est souvent comme ça que les choses importantes s’installent.<br>
+                    Sans frapper. Sans demander la permission.
+                </p>
+                <div class="pt-20 fade-in" style="animation-delay: 6s;">
+                    <button id="start-btn" class="group relative px-12 py-4 overflow-hidden">
+                        <span class="relative z-10 sans-ui text-xs">Entrer dans l'instant</span>
+                        <div
+                            class="absolute inset-0 border border-ivory/20 group-hover:border-ivory/80 transition-colors">
+                        </div>
+                    </button>
+                    <p class="sans-ui text-[10px] mt-4 opacity-30">Scroll pour explorer</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCÈNE 2 — LE DÉCLENCHEUR (Asymétrique) -->
+        <section id="scene-2" class="scene asymmetric-left bg-[#0c0c0c]">
+            <div class="max-w-2xl space-y-12">
+                <span class="sans-ui opacity-40">La première fois</span>
+                <div class="space-y-6">
+                    <p class="text-3xl md:text-5xl font-serif leading-tight scroll-reveal">
+                        Au début, il n’y avait rien à comprendre.
+                    </p>
+                    <p class="text-xl md:text-2xl font-serif italic text-ivory/40 scroll-reveal">
+                        Juste une présence qui changeait la température de la pièce.
+                    </p>
+                </div>
+                <div class="w-32 h-[1px] bg-ivory/20 scroll-reveal"></div>
+                <p class="text-lg font-serif opacity-60 scroll-reveal">
+                    On se dit que c'est le hasard. On se ment un peu. <br>
+                    Parce que le hasard ne fait pas battre le cœur aussi précisément.
+                </p>
+            </div>
+        </section>
+
+        <!-- SCÈNE 3 — LES DÉTAILS (Floating Cards) -->
+        <section id="scene-3" class="scene min-h-[200vh] flex flex-col justify-around py-32 relative">
+            <div class="absolute inset-0 z-0 flex items-center justify-center opacity-10 pointer-events-none">
+                <img src="assets/connection.png" class="w-2/3 max-w-4xl parallax-bg" data-speed="-0.1">
+            </div>
+            <div class="asymmetric-right mb-20 scroll-reveal relative z-10">
+                <div class="glass-card max-w-lg floating-element" data-parallax="0.05">
+                    <span class="sans-ui block mb-4">Détail 01</span>
+                    <p class="text-2xl font-serif italic">Ta façon de parler.</p>
+                    <p class="mt-4 text-sm opacity-40 font-serif">Celle qui transforme les mots ordinaires en quelque
+                        chose de... différent.</p>
+                </div>
+            </div>
+
+            <div class="asymmetric-left mb-20 scroll-reveal">
+                <div class="glass-card max-w-lg floating-element" data-parallax="-0.08" style="animation-delay: -1s;">
+                    <span class="sans-ui block mb-4">Détail 02</span>
+                    <p class="text-2xl font-serif italic">Ce silence.</p>
+                    <p class="mt-4 text-sm opacity-40 font-serif">Celui qui ne met pas mal à l’aise. Celui où l'on se
+                        comprend sans rien dire.</p>
+                </div>
+            </div>
+
+            <div class="centered scroll-reveal">
+                <div class="glass-card max-w-lg floating-element" data-parallax="0.1" style="animation-delay: -2s;">
+                    <span class="sans-ui block mb-4">Détail 03</span>
+                    <p class="text-2xl font-serif italic">Ton rire.</p>
+                    <p class="mt-4 text-sm opacity-40 font-serif">Celui qui arrive exactement quand le monde devient un
+                        peu trop sérieux.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCÈNE 4 — L'AVENEU (Humour & Glitch) -->
+        <section id="scene-4" class="scene centered bg-ivory text-deep-black overflow-hidden">
+            <div class="max-w-3xl space-y-12 relative z-10">
+                <p class="text-3xl font-sans font-light tracking-tight scroll-reveal">
+                    À ce moment précis, j'aurais dû rester normal.
+                </p>
+                <div class="py-8">
+                    <h2 class="text-5xl md:text-8xl font-black font-sans uppercase tracking-tighter glitch scroll-reveal"
+                        data-text="L'erreur est humaine.">
+                        L'erreur est humaine.
+                    </h2>
+                </div>
+                <div class="space-y-4">
+                    <p class="text-xl font-serif italic opacity-70 scroll-reveal">Genre, faire semblant de ne rien
+                        remarquer.</p>
+                    <p class="text-lg font-serif scroll-reveal">Spoiler : j'ai été nul à ce jeu-là.</p>
+                    <p class="sans-ui text-[10px] mt-6">Mais j'ai gardé le style, au moins.</p>
+                </div>
+            </div>
+            <!-- Large background text -->
+            <div
+                class="absolute inset-0 flex items-center justify-center opacity-[0.03] select-none pointer-events-none">
+                <span class="text-[30vw] font-black uppercase">Oups</span>
+            </div>
+        </section>
+
+        <!-- SCÈNE 5 — LA MÉMOIRE (Nostalgie Stardust) -->
+        <section id="scene-5" class="scene centered relative h-[150vh] overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="assets/memories.png" class="w-full h-full object-cover opacity-20 parallax-bg cinematic-zoom"
+                    data-speed="0.2">
+            </div>
+            <!-- Floating Glows for Atmosphere -->
+            <div class="floating-glow" style="top: 10%; right: 10%;"></div>
+            <div class="floating-glow" style="bottom: 10%; left: 10%; animation-delay: -5s;"></div>
+
+            <div class="max-w-3xl text-center space-y-12 relative z-10">
+                <div class="word-reveal serif-display leading-tight">
+                    <span>Certaines</span> <span>personnes</span> <span>ressemblent</span> <span>à</span>
+                    <span>une</span> <span>chanson.</span>
+                </div>
+                <div class="word-reveal text-2xl font-serif italic opacity-60">
+                    <span>Tu</span> <span>ne</span> <span>sais</span> <span>pas</span> <span>quand</span>
+                    <span>tu</span> <span>l’as</span> <span>apprise.</span>
+                </div>
+                <div class="word-reveal text-3xl font-serif text-ivory">
+                    <span>Mais</span> <span>tu</span> <span>la</span> <span>reconnais</span> <span>dès</span>
+                    <span>les</span> <span>premières</span> <span>notes.</span>
+                </div>
+                <div class="pt-12 scroll-reveal">
+                    <div class="w-1 h-24 bg-gradient-to-b from-ivory to-transparent mx-auto"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCÈNE 6 — L'AVEU SOFT (Terminal) -->
+        <section id="scene-6" class="scene asymmetric-left bg-[#111]">
+            <div
+                class="max-w-3xl space-y-8 font-mono text-sm md:text-base leading-relaxed typing-container scroll-reveal">
+                <div class="flex items-center gap-2 mb-8 opacity-30">
+                    <div class="w-3 h-3 rounded-full bg-red-500/50"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500/50"></div>
+                    <span class="ml-4 sans-ui text-[10px]">Pensees_finales.txt</span>
+                </div>
+                <p class="text-ivory/80">> J’aurais pu écrire quelque chose de radicalement plus simple.</p>
+                <p class="text-ivory/80">> Un message rapide. Un "tu me manques" discret.</p>
+                <p class="text-ivory/80">> Mais certaines personnes valent plus que quelques octets.</p>
+                <p class="text-ivory font-bold">> Tu en fais partie.</p>
+                <p class="mt-8 text-ivory/40 italic">// Fin de transmission</p>
+                <span class="cursor inline-block w-2 h-5 bg-ivory ml-1 align-middle"></span>
+            </div>
+        </section>
+
+        <!-- SCÈNE 7 — L'HORIZON (Fin Ouverte) -->
+        <section id="scene-7" class="scene centered relative overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="assets/horizon.png"
+                    class="w-full h-full object-cover opacity-20 transition-all duration-1000">
+            </div>
+            <div
+                class="text-center space-y-12 final-reveal opacity-0 transition-opacity duration-[4000ms] relative z-10">
+                <h3 class="serif-display italic">Cette histoire n’a pas de fin.</h3>
+                <div class="space-y-2 opacity-50">
+                    <p class="text-xl font-serif">Pas parce qu’elle est parfaite.</p>
+                    <p class="text-xl font-serif">Mais parce que la suite...</p>
+                    <p class="text-3xl font-serif italic text-ivory mt-8">C'est à nous de l'écrire.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCÈNE 8 — LA SIGNATURE -->
+        <footer id="scene-8"
+            class="scene h-screen centered border-t border-white/5 bg-gradient-to-b from-deep-black to-[#050505]">
+            <div class="space-y-16 text-center">
+                <div class="fade-in">
+                    <p class="sans-ui mb-2">Simplement,</p>
+                    <p class="text-6xl font-serif italic text-ivory">— moi</p>
+                </div>
+
+                <!-- NEW NAVIGATION SECTION -->
+                <div class="pt-12 flex flex-col md:flex-row gap-8 justify-center items-center fade-in"
+                    style="animation-delay: 2s;">
+                    <a href="birthday.html"
+                        class="group relative px-10 py-5 bg-ivory text-deep-black transition-all hover:scale-105 active:scale-95 shadow-2xl">
+                        <span class="sans-ui text-xs font-bold">Un cadeau pour toi</span>
+                        <div class="absolute -top-2 -right-2 w-4 h-4 bg-red-500 rounded-full animate-ping"></div>
+                    </a>
+                    <a href="adventure.html"
+                        class="px-10 py-5 border border-ivory/20 hover:border-ivory text-ivory transition-all hover:bg-ivory/5">
+                        <span class="sans-ui text-xs">Continuer l'aventure</span>
+                    </a>
+                </div>
+
+                <div class="pt-24 fade-in" style="animation-delay: 4s;">
+                    <a href="#scene-1" id="restart-btn"
+                        class="inline-block opacity-20 hover:opacity-100 transition-opacity sans-ui text-[9px] tracking-[0.5em]">
+                        RETOUR AU DÉBUT
+                    </a>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

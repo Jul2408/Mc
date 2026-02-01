@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr" class="bg-black">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joyeux Anniversaire</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;900&family=Playfair+Display:ital,wght@0,400;1,400;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .birthday-bg {
+            background-image: url('https://images.unsplash.com/photo-1530103862676-fa8c91abe97d?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: bottom center;
+            filter: brightness(0.6) contrast(1.1);
+            /* Augmentation de la luminosité pour les voir */
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+        }
+    </style>
+</head>
+
+<body class="bg-deep-black text-ivory overflow-hidden">
+    <div id="cursor"></div>
+    <div class="grain"></div>
+    <audio id="bg-music" loop>
+        <source src="mp3/Petit Biscuit - Sunset Lover Official Music Video.mp3" type="audio/mpeg">
+    </audio>
+
+    <main id="story-container"
+        class="h-screen w-full relative flex flex-col items-center justify-start overflow-hidden pt-0 transition-opacity duration-1000">
+        <!-- 1. Photo Section (Top) -->
+        <div class="photo-glow-wrapper w-full relative overflow-hidden z-20">
+            <div class="photo-container active relative w-full" id="mc-photo-container">
+                <!-- Final Photo -->
+                <img src="assets/mc.png" class="final-photo w-full h-full object-cover object-center" alt="MC Final">
+                <!-- Sketch Layer -->
+                <img src="assets/mc.png" class="sketch-layer w-full h-full object-cover object-center" id="sketch-img">
+                <!-- Drawing Canvas -->
+                <canvas id="drawing-canvas" class="absolute inset-0 z-[4] pointer-events-none opacity-60"></canvas>
+                <!-- Masking Layer -->
+                <div class="drawing-mask z-[3]"></div>
+                <!-- Pencil Hand -->
+                <div class="pencil-hand" id="pencil-tip"></div>
+            </div>
+        </div>
+
+        <!-- 2. Candle Background (Plus visible) -->
+        <div class="absolute inset-x-0 bottom-0 h-full birthday-bg opacity-60 z-0"></div>
+
+        <!-- 3. Text Content Section (Centered below photo) -->
+        <div class="relative z-10 text-center space-y-8 p-8 flex-grow flex flex-col justify-center">
+            <span class="sans-ui opacity-40 block tracking-[1em] mb-2 uppercase text-[10px]">Aujourd'hui</span>
+            <div class="space-y-2">
+                <h1 class="text-5xl md:text-7xl font-serif italic leading-none birthday-text">Joyeux</h1>
+                <h1 class="text-5xl md:text-7xl font-serif italic leading-none birthday-text"
+                    style="animation-delay: 0.5s;">Anniversaire</h1>
+            </div>
+
+            <div class="max-w-xl mx-auto space-y-6 pt-4">
+                <p class="text-lg md:text-xl font-serif opacity-90 leading-relaxed scroll-reveal">
+                    Certaines dates ne sont pas juste des chiffres... <br>
+                    Elles rappellent le jour où tout est devenu plus beau.
+                </p>
+                <div class="w-16 h-[1px] bg-ivory/30 mx-auto"></div>
+                <p class="sans-ui text-[10px] tracking-[0.5em] opacity-40 uppercase">Garder cette part d'inconnu.</p>
+            </div>
+
+            <div class="pt-8">
+                <a href="index.html#scene-8"
+                    class="px-8 py-3 border border-ivory/20 hover:bg-ivory hover:text-deep-black transition-all sans-ui text-[10px] tracking-widest opacity-60 hover:opacity-100">
+                    RETOUR AUX CHOIX
+                </a>
+            </div>
+        </div>
+
+        <!-- Animated Elements -->
+        <div class="absolute bottom-20 left-20 w-32 h-32 border border-ivory/5 rotate-45 animate-spin-slow"></div>
+        <div class="absolute top-20 right-20 w-16 h-16 border-t border-r border-ivory/10 animate-pulse"></div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

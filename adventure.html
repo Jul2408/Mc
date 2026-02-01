@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr" class="bg-black">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Suite de l'Aventure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;900&family=Playfair+Display:ital,wght@0,400;1,400;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-deep-black text-ivory">
+    <div id="cursor"></div>
+    <div class="grain"></div>
+    <audio id="bg-music" loop>
+        <source src="mp3/Petit Biscuit - Sunset Lover Official Music Video.mp3" type="audio/mpeg">
+    </audio>
+
+    <main id="story-container" class="min-h-screen relative flex flex-col items-center justify-start text-center">
+        <!-- Background Image Fixed to avoid layout shifts -->
+        <div class="fixed inset-0 z-0 opacity-10 pointer-events-none">
+            <img src="assets/sincerity.png" class="w-full h-full object-cover">
+        </div>
+
+        <!-- Structured Content -->
+        <div class="relative z-10 w-full max-w-4xl px-8 py-32 space-y-32">
+
+            <!-- Section 1: Le Mystère -->
+            <section class="space-y-16 py-20">
+                <span class="sans-ui opacity-40">Une pensée</span>
+                <div class="space-y-12">
+                    <h1 class="serif-display italic mb-12">Il y a des instants <br> qui ne s'expliquent pas.</h1>
+
+                    <div class="space-y-8 pl-8 border-l border-ivory/10">
+                        <p class="text-3xl md:text-5xl font-serif leading-tight scroll-reveal text-ivory">
+                            "Certaines présences marquent plus que d'autres."
+                        </p>
+                        <p class="text-2xl md:text-4xl font-serif italic opacity-60 scroll-reveal"
+                            style="transition-delay: 0.5s;">
+                            C'est rare, c'est inexplicable, mais c'est là.
+                        </p>
+                    </div>
+
+                    <div class="py-12 scroll-reveal" style="transition-delay: 1s;">
+                        <p class="text-4xl md:text-6xl font-serif text-ivory/90 leading-tight">
+                            Tu ajoutes une <span
+                                class="text-ivory font-bold italic underline decoration-1 underline-offset-[12px]">couleur
+                                singulière</span> à ce récit.
+                        </p>
+                    </div>
+
+                    <div class="pt-8 scroll-reveal" style="transition-delay: 1.5s;">
+                        <p class="sans-ui text-xs tracking-[0.4em] opacity-40 uppercase">GARDONS CETTE PART D’INCONNU.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="w-24 h-[1px] bg-white/10 mx-auto"></div>
+
+            <!-- Section 2: La Raison -->
+            <section class="flex justify-center">
+                <div class="glass-card max-w-2xl text-center relative overflow-hidden group">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-b from-ivory/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000">
+                    </div>
+                    <p class="font-serif italic text-xl md:text-2xl leading-relaxed relative z-10 px-4 md:px-12">
+                        Cette expérience est pour toi, parce que les belles rencontres méritent qu'on s'y arrête un
+                        instant. Rien de plus, rien de moins.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Section Final CTA -->
+            <section class="py-20 space-y-12">
+                <div class="space-y-4">
+                    <h3 class="text-3xl font-serif italic text-ivory">À suivre ?</h3>
+                    <p class="sans-ui text-[10px] tracking-[0.5em] opacity-30 uppercase">Le chapitre reste ouvert.</p>
+                </div>
+                <div class="flex justify-center pt-8">
+                    <a href="index.html#scene-8"
+                        class="px-12 py-4 bg-ivory text-deep-black sans-ui text-[10px] font-black tracking-widest hover:scale-105 transition-transform">
+                        RETOUR AUX CHOIX
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
