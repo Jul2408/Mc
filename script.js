@@ -270,6 +270,30 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Scene Logic (Initial) ---
     const bgMusic = document.getElementById('bg-music');
 
+    // Direct initialization of start button at page load
+    const startBtn = document.getElementById('start-btn');
+    if (startBtn) {
+        startBtn.addEventListener('click', () => {
+            if (bgMusic && bgMusic.paused) {
+                bgMusic.play().catch(error => console.log("Audio play failed:", error));
+            }
+            document.body.style.overflow = 'auto';
+            document.body.style.overflowX = 'hidden';
+
+            const scene2 = document.getElementById('scene-2');
+            if (scene2) {
+                scene2.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            // Hero image transition
+            const heroImg = document.getElementById('hero-img');
+            if (heroImg) {
+                heroImg.style.opacity = '0.5';
+                heroImg.style.filter = 'blur(0px)';
+            }
+        });
+    }
+
     // Intersection Observer for reveals
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
